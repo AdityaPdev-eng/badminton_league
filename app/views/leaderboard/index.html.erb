@@ -1,0 +1,30 @@
+<h1>Leaderboard</h1>
+
+<% if @ranked_players.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Rank</th>
+        <th>Player</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Matches Played</th>
+        <th>Win %</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @ranked_players.each_with_index do |player, index| %>
+        <tr>
+          <td><strong>#<%= index + 1 %></strong></td>
+          <td><%= player.name %></td>
+          <td><strong style="color: green;"><%= player.wins_count %></strong></td>
+          <td><span style="color: red;"><%= player.losses_count %></span></td>
+          <td><%= player.matches_played %></td>
+          <td><%= player.win_percentage %>%</td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No players yet. <%= link_to 'Add players and record matches', players_path %> to see the leaderboard!</p>
+<% end %>

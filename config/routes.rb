@@ -11,4 +11,9 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   # root "posts#index"
+  resources :players, only: [:index, :new, :create, :destroy]
+  resources :matches, only: [:index, :new, :create]
+  resources :leaderboard, only: [:index]
+  
+  root 'leaderboard#index'
 end
