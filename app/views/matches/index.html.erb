@@ -1,6 +1,6 @@
 <h1>Matches</h1>
 
-<%= link_to 'Record New Match', new_match_path, class: 'btn' %>
+<%= link_to '+ Record Match', new_match_path, class: 'button', style: 'margin-bottom: 20px; display: inline-block;' %>
 
 <% if @matches.any? %>
   <table>
@@ -8,19 +8,22 @@
       <tr>
         <th>Winner</th>
         <th>Loser</th>
-        <th>Date Played</th>
+        <th>Date</th>
       </tr>
     </thead>
     <tbody>
       <% @matches.each do |match| %>
         <tr>
-          <td><strong><%= match.winner.name %></strong></td>
-          <td><%= match.loser.name %></td>
-          <td><%= match.played_at.strftime("%B %d, %Y %I:%M %p") %></td>
+          <td><strong class="wins"><%= match.winner.name %></strong></td>
+          <td class="losses"><%= match.loser.name %></td>
+          <td><%= match.played_at.strftime("%b %d, %Y") %></td>
         </tr>
       <% end %>
     </tbody>
   </table>
 <% else %>
-  <p>No matches recorded yet. <%= link_to 'Record your first match!', new_match_path %></p>
+  <div class="empty-state">
+    <p>No matches recorded yet.</p>
+    <%= link_to 'Record your first match', new_match_path, class: 'button' %>
+  </div>
 <% end %>

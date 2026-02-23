@@ -1,31 +1,51 @@
 <h1>Players</h1>
 
-<%= link_to 'Add New Player', new_player_path, class: 'btn' %>
+<%= link_to '+ Add Player', new_player_path, class: 'button', style: 'margin-bottom: 20px; display: inline-block;' %>
 
 <% if @players.any? %>
+  <div class="stats">
+    <div class="stat-box">
+      <div class="number"><%= @players.count %></div>
+      <div class="label">Total Players</div>
+    </div>
+    <div class="stat-box">
+      <div class="number"><%= @players.count { |p| p.matches_played > 0 } %></div>
+      <div class="label">Active Players</div>
+    </div>
+    <div class="stat-box">
+      <div class="number"><%= Match.count %></div>
+      <div class="label">Total Matches</div>
+    </div>
+  </div>
+
   <table>
     <thead>
       <tr>
         <th>Name</th>
-        <th>Email</th>
-        <th>Matches Played</th>
-        <th>Actions</th>
+        <th>Wins</th>
+        <th>Losses</th>
+        <th>Matches</th>
+        <th>Win %</th>
+        <th></th>
       </tr>
     </thead>
     <tbody>
       <% @players.each do |player| %>
         <tr>
-          <td><%= player.name %></td>
-          <td><%= player.email %></td>
+          <td><strong><%= player.name %></strong></td>
+          <td class="wins"><%= player.wins_count %></td>
+          <td class="losses"><%= player.losses_count %></td>
           <td><%= player.matches_played %></td>
+          <td><%= player.win_percentage %>%</td>
           <td>
             <% if player.matches_played.zero? %>
               <%= button_to 'Remove', player_path(player), 
                   method: :delete, 
-                  class: 'btn btn-danger',
+                  class: 'button button-danger',
+                  form: { style: 'display: inline;' },
                   data: { confirm: 'Are you sure?' } %>
             <% else %>
-              <span style="color: #999;">Cannot remove (has matches)</span>
+              <span style="color: #999;">Has matches</span>
             <% end %>
           </td>
         </tr>
@@ -33,5 +53,8 @@
     </tbody>
   </table>
 <% else %>
-  <p>No players yet. <%= link_to 'Add your first player!', new_player_path %></p>
+  <div class="empty-state">
+    <p>No players yet.</p>
+    <%= link_to 'Add your first player', new_player_path, class: 'button' %>
+  </div>
 <% end %>

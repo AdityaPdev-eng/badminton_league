@@ -1,9 +1,11 @@
 <h1>Record Match Result</h1>
 
+<%= link_to '← Back', matches_path, style: 'margin-bottom: 20px; display: inline-block;' %>
+
 <%= form_with(model: @match, local: true) do |form| %>
   <% if @match.errors.any? %>
-    <div style="color: red;">
-      <h2><%= pluralize(@match.errors.count, "error") %> prohibited this match from being saved:</h2>
+    <div class="flash alert">
+      <h3><%= pluralize(@match.errors.count, "error") %>:</h3>
       <ul>
         <% @match.errors.full_messages.each do |message| %>
           <li><%= message %></li>
@@ -23,12 +25,18 @@
   </div>
 
   <div class="form-group">
-    <%= form.label :played_at, 'Date Played' %>
+    <%= form.label :played_at, 'Date' %>
     <%= form.datetime_local_field :played_at, value: Time.now.strftime('%Y-%m-%dT%H:%M'), required: true %>
   </div>
 
   <div>
-    <%= form.submit 'Record Match', class: 'btn' %>
-    <%= link_to 'Cancel', matches_path, style: 'margin-left: 10px;' %>
+    <%= form.submit 'Record Match', class: 'button' %>
+  </div>
+<% end %>
+
+<% if @players.count < 2 %>
+  <div class="flash alert" style="margin-top: 20px;">
+    Need at least 2 players to record a match. 
+    <%= link_to 'Add more players', new_player_path %>.
   </div>
 <% end %>

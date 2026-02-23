@@ -1,6 +1,26 @@
 <h1>Leaderboard</h1>
 
+<div style="margin-bottom: 20px;">
+  <%= link_to '+ Record Match', new_match_path, class: 'button' %>
+  <%= link_to 'Manage Players', players_path, class: 'button', style: 'margin-left: 10px;' %>
+</div>
+
 <% if @ranked_players.any? %>
+  <div class="stats">
+    <div class="stat-box">
+      <div class="number"><%= @ranked_players.count %></div>
+      <div class="label">Players</div>
+    </div>
+    <div class="stat-box">
+      <div class="number"><%= Match.count %></div>
+      <div class="label">Matches</div>
+    </div>
+    <div class="stat-box">
+      <div class="number"><%= @ranked_players.sum(&:matches_played) %></div>
+      <div class="label">Total Games</div>
+    </div>
+  </div>
+
   <table>
     <thead>
       <tr>
@@ -8,23 +28,36 @@
         <th>Player</th>
         <th>Wins</th>
         <th>Losses</th>
-        <th>Matches Played</th>
+        <th>Record</th>
         <th>Win %</th>
       </tr>
     </thead>
     <tbody>
       <% @ranked_players.each_with_index do |player, index| %>
         <tr>
-          <td><strong>#<%= index + 1 %></strong></td>
-          <td><%= player.name %></td>
-          <td><strong style="color: green;"><%= player.wins_count %></strong></td>
-          <td><span style="color: red;"><%= player.losses_count %></span></td>
-          <td><%= player.matches_played %></td>
+          <td>
+            <% if index == 0 %>
+              <span class="rank-badge rank-1-badge">1</span>
+            <% elsif index == 1 %>
+              <span class="rank-badge rank-2-badge">2</span>
+            <% elsif index == 2 %>
+              <span class="rank-badge rank-3-badge">3</span>
+            <% else %>
+              #<%= index + 1 %>
+            <% end %>
+          </td>
+          <td><strong><%= player.name %></strong></td>
+          <td class="wins"><%= player.wins_count %></td>
+          <td class="losses"><%= player.losses_count %></td>
+          <td><%= player.wins_count %>-<%= player.losses_count %></td>
           <td><%= player.win_percentage %>%</td>
         </tr>
       <% end %>
     </tbody>
   </table>
 <% else %>
-  <p>No players yet. <%= link_to 'Add players and record matches', players_path %> to see the leaderboard!</p>
+  <div class="empty-state">
+    <p>No players or matches yet.</p>
+    <p><%= link_to 'Add players', new_player_path %> and <%= link_to 'record matches', new_match_path %> to see the leaderboard!</p>
+  </div>
 <% end %>
