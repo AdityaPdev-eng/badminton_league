@@ -1,0 +1,37 @@
+<h1>Players</h1>
+
+<%= link_to 'Add New Player', new_player_path, class: 'btn' %>
+
+<% if @players.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Matches Played</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @players.each do |player| %>
+        <tr>
+          <td><%= player.name %></td>
+          <td><%= player.email %></td>
+          <td><%= player.matches_played %></td>
+          <td>
+            <% if player.matches_played.zero? %>
+              <%= button_to 'Remove', player_path(player), 
+                  method: :delete, 
+                  class: 'btn btn-danger',
+                  data: { confirm: 'Are you sure?' } %>
+            <% else %>
+              <span style="color: #999;">Cannot remove (has matches)</span>
+            <% end %>
+          </td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No players yet. <%= link_to 'Add your first player!', new_player_path %></p>
+<% end %>

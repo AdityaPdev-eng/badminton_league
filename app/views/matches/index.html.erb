@@ -1,0 +1,26 @@
+<h1>Matches</h1>
+
+<%= link_to 'Record New Match', new_match_path, class: 'btn' %>
+
+<% if @matches.any? %>
+  <table>
+    <thead>
+      <tr>
+        <th>Winner</th>
+        <th>Loser</th>
+        <th>Date Played</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% @matches.each do |match| %>
+        <tr>
+          <td><strong><%= match.winner.name %></strong></td>
+          <td><%= match.loser.name %></td>
+          <td><%= match.played_at.strftime("%B %d, %Y %I:%M %p") %></td>
+        </tr>
+      <% end %>
+    </tbody>
+  </table>
+<% else %>
+  <p>No matches recorded yet. <%= link_to 'Record your first match!', new_match_path %></p>
+<% end %>

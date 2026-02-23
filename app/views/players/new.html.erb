@@ -1,0 +1,29 @@
+<h1>Add New Player</h1>
+
+<%= form_with(model: @player, local: true) do |form| %>
+  <% if @player.errors.any? %>
+    <div style="color: red;">
+      <h2><%= pluralize(@player.errors.count, "error") %> prohibited this player from being saved:</h2>
+      <ul>
+        <% @player.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="form-group">
+    <%= form.label :name %>
+    <%= form.text_field :name, required: true %>
+  </div>
+
+  <div class="form-group">
+    <%= form.label :email %>
+    <%= form.email_field :email %>
+  </div>
+
+  <div>
+    <%= form.submit 'Add Player', class: 'btn' %>
+    <%= link_to 'Cancel', players_path, style: 'margin-left: 10px;' %>
+  </div>
+<% end %>
